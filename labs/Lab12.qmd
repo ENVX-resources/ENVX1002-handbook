@@ -2,6 +2,7 @@
 title: "Lab 12 - Non-linear models"
 embed-resources: true
 resources:
+  - data/east_creek.csv
   - data/pasture_yield.csv
 execute:
   output: true
@@ -32,9 +33,10 @@ knitr::opts_chunk$set(echo = TRUE) # change to TRUE for solutions, efficiency
 
 Create your Quarto document and save it as `Lab-12.qmd` or similar.
 
-The following data file is required:
+The following data files are required:
 
-1)  [pasture_yield.csv](data/pasture_yield.csv)
+1)  [east_creek.csv](data/east_creek.csv)
+2)  [pasture_yield.csv](data/pasture_yield.csv)
 
 Over the past few weeks you have explored linear models and how to
 interpret model summary output. Again we have stepped up the complexity,
