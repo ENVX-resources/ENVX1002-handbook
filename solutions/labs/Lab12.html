@@ -4504,9 +4504,9 @@ border-radius: 4px;
 <section id="before-we-begin" class="level2">
 <h2 class="anchored" data-anchor-id="before-we-begin">Before we begin</h2>
 <p>Create your Quarto document and save it as <code>Lab-12.qmd</code> or similar.</p>
-<p>The following data files are required:</p>
+<p>The following data file is required:</p>
 <ol type="1">
-<li><a href="data/east_creek.csv">east_creek.csv</a></li>
+<li><a href="data/pasture_yield.csv">pasture_yield.csv</a></li>
 </ol>
 <p>Over the past few weeks you have explored linear models and how to interpret model summary output. Again we have stepped up the complexity, now venturing into the world of non-linear models.</p>
 <p>This practical focuses on fitting non-linear models to data with an emphasis on 3 important classes of functions that all budding biologists and environmental scientists should know</p>
@@ -5113,23 +5113,26 @@ Achieved convergence tolerance: 1.681e-06</code></pre>
 <p>In this exercise you will model the yield of pasture over time (since sowing).</p>
 <p>Note, we will assume the yield at sowing = 0 is 0 t/ha, which allows us to use the equation above (that is pre-defined in <code>SSlogis()</code>).</p>
 <p>If this were not the case, we would need to use a slightly different equation; <span class="math inline">\(y = y_0 + \frac{Asym}{1+e^{-scal(x-xmid)}}\)</span>, where <span class="math inline">\(y_0\)</span> is the yield at sowing.</p>
+<p>First, read in the pasture yield data:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>pasture <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;data/pasture_yield.csv&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <ol type="a">
-<li>Fit the model in R using the <code>nls</code> function. Estimate the starting<br>
-parameters manually (using the previous exercise and the equation above as a guide). Then use the <code>SSlogis()</code> function to automatically estimate the parameters (see L12, Tut12 or the <a href="https://envx-resources.github.io/ENVX1002-handbook/module03/043-nonlinear.html">handbook</a>).</li>
+<li>Fit the model in R using the <code>nls</code> function. Estimate the starting parameters manually (using the previous exercise and the equation above as a guide). Then use the <code>SSlogis()</code> function to automatically estimate the parameters (see L12, Tut12 or the <a href="https://envx-resources.github.io/ENVX1002-handbook/module03/043-nonlinear.html">handbook</a>).</li>
 </ol>
 </section>
 <section id="solution-13" class="level3" style="color:green;">
 <h3 style="color:green;" class="anchored" data-anchor-id="solution-13">Solution</h3>
 <hr>
-<p><strong>a)</strong> Use the following code to read in the code and run the model:</p>
+<p><strong>a)</strong> Use the following code to run the model:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Data input</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>week <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">9</span>,<span class="dv">14</span>,<span class="dv">21</span>,<span class="dv">28</span>,<span class="dv">42</span>,<span class="dv">57</span>,<span class="dv">63</span>,<span class="dv">70</span>,<span class="dv">79</span>)</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>yield <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">8.93</span>,<span class="fl">10.80</span>,<span class="fl">18.59</span>,<span class="fl">22.33</span>,<span class="fl">39.35</span>,<span class="fl">56.11</span>,<span class="fl">61.73</span>,<span class="fl">64.62</span>,<span class="fl">67.08</span>)</span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Estimating parameters</span></span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>log.mod <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Asym=</span><span class="fl">70.0</span>, <span class="at">xmid=</span><span class="fl">40.0</span>, <span class="at">scal=</span><span class="fl">1.0</span>)</span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>yld.log <span class="ot">&lt;-</span> <span class="fu">nls</span>(yield <span class="sc">~</span> Asym<span class="sc">/</span>(<span class="dv">1</span> <span class="sc">+</span> <span class="fu">exp</span>((xmid <span class="sc">-</span> week)<span class="sc">/</span>scal)), <span class="at">start =</span> log.mod, <span class="at">trace=</span>T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract variables</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>week <span class="ot">&lt;-</span> pasture<span class="sc">$</span>week</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>yield <span class="ot">&lt;-</span> pasture<span class="sc">$</span>yield</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Estimating parameters</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>log.mod <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Asym=</span><span class="fl">70.0</span>, <span class="at">xmid=</span><span class="fl">40.0</span>, <span class="at">scal=</span><span class="fl">1.0</span>)</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>yld.log <span class="ot">&lt;-</span> <span class="fu">nls</span>(yield <span class="sc">~</span> Asym<span class="sc">/</span>(<span class="dv">1</span> <span class="sc">+</span> <span class="fu">exp</span>((xmid <span class="sc">-</span> week)<span class="sc">/</span>scal)), <span class="at">start =</span> log.mod, <span class="at">trace=</span>T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>1836.927    (1.43e+00): par = (70 40 1)
 1124.107    (4.86e+00): par = (69.9852 25.47246 8.26585)
@@ -5147,8 +5150,8 @@ parameters manually (using the previous exercise and the equation above as a gui
 8.056523    (7.26e-05): par = (72.46251 38.86759 14.8459)
 8.056523    (4.57e-06): par = (72.46222 38.86739 14.84577)</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Self-starting function</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>yld.log <span class="ot">&lt;-</span> <span class="fu">nls</span>(yield <span class="sc">~</span> <span class="fu">SSlogis</span>(week, Asym, xmid, scal))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Self-starting function</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>yld.log <span class="ot">&lt;-</span> <span class="fu">nls</span>(yield <span class="sc">~</span> <span class="fu">SSlogis</span>(week, Asym, xmid, scal))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr>
 <ol start="2" type="a">
@@ -5160,16 +5163,16 @@ parameters manually (using the previous exercise and the equation above as a gui
 <hr>
 <p><strong>b)</strong> Use the following code:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Creates new dataset for predictions (5 to 40 at an interval of 1)</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>week.new <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>,<span class="dv">80</span>,<span class="dv">1</span>)</span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Makes predictions onto temp.new</span></span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>pred.log <span class="ot">&lt;-</span> <span class="fu">predict</span>(yld.log, <span class="fu">list</span>(<span class="at">week =</span> week.new))</span>
-<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="co">#Adds model fit to existing plots</span></span>
-<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(week, yield,</span>
-<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab=</span><span class="st">&#39;Time (weeks)&#39;</span>, <span class="at">ylab=</span><span class="st">&#39;Yield (kg)&#39;</span>)</span>
-<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(week.new, pred.log)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Creates new dataset for predictions (0 to 80 weeks at an interval of 1)</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>week.new <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>,<span class="dv">80</span>,<span class="dv">1</span>)</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Makes predictions onto week.new</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>pred.log <span class="ot">&lt;-</span> <span class="fu">predict</span>(yld.log, <span class="fu">list</span>(<span class="at">week =</span> week.new))</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="co">#Adds model fit to existing plots</span></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(week, yield,</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab=</span><span class="st">&#39;Time (weeks)&#39;</span>, <span class="at">ylab=</span><span class="st">&#39;Yield (kg)&#39;</span>)</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(week.new, pred.log)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -5177,10 +5180,10 @@ parameters manually (using the previous exercise and the equation above as a gui
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="do">## In ggplot</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="co"># ggplot(data = data.frame(week, yield), aes(x = week, y = yield)) +</span></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="co">#   geom_point() +</span></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="co">#   geom_line(y = predict(yld.log, week.new), color = &quot;red&quot;)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="do">## In ggplot</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="co"># ggplot(data = data.frame(week, yield), aes(x = week, y = yield)) +</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="co">#   geom_point() +</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="co">#   geom_line(y = predict(yld.log, week.new), color = &quot;red&quot;)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr>
 <ol start="3" type="a">
@@ -5192,8 +5195,8 @@ parameters manually (using the previous exercise and the equation above as a gui
 <hr>
 <p><strong>c)</strong> From the code below we can see the estimated parameters are 72.46 for <span class="math inline">\(Asym\)</span>, 38.87 for <span class="math inline">\(xmid\)</span> and 14.85 for <span class="math inline">\(scal\)</span>. This should be similar to what Solver obtains in Excel.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Examine model</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(yld.log)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Examine model</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(yld.log)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Formula: yield ~ SSlogis(week, Asym, xmid, scal)

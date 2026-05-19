@@ -4486,9 +4486,9 @@ border-radius: 4px;
 <section id="before-we-begin" class="level2">
 <h2 class="anchored" data-anchor-id="before-we-begin">Before we begin</h2>
 <p>Create your Quarto document and save it as <code>Lab-12.qmd</code> or similar.</p>
-<p>The following data files are required:</p>
+<p>The following data file is required:</p>
 <ol type="1">
-<li><a href="data/east_creek.csv">east_creek.csv</a></li>
+<li><a href="data/pasture_yield.csv">pasture_yield.csv</a></li>
 </ol>
 <p>Over the past few weeks you have explored linear models and how to interpret model summary output. Again we have stepped up the complexity, now venturing into the world of non-linear models.</p>
 <p>This practical focuses on fitting non-linear models to data with an emphasis on 3 important classes of functions that all budding biologists and environmental scientists should know</p>
@@ -4931,9 +4931,12 @@ Achieved convergence tolerance: 1.681e-06</code></pre>
 <p>In this exercise you will model the yield of pasture over time (since sowing).</p>
 <p>Note, we will assume the yield at sowing = 0 is 0 t/ha, which allows us to use the equation above (that is pre-defined in <code>SSlogis()</code>).</p>
 <p>If this were not the case, we would need to use a slightly different equation; <span class="math inline">\(y = y_0 + \frac{Asym}{1+e^{-scal(x-xmid)}}\)</span>, where <span class="math inline">\(y_0\)</span> is the yield at sowing.</p>
+<p>First, read in the pasture yield data:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>pasture <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;data/pasture_yield.csv&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <ol type="a">
-<li>Fit the model in R using the <code>nls</code> function. Estimate the starting<br>
-parameters manually (using the previous exercise and the equation above as a guide). Then use the <code>SSlogis()</code> function to automatically estimate the parameters (see L12, Tut12 or the <a href="https://envx-resources.github.io/ENVX1002-handbook/module03/043-nonlinear.html">handbook</a>).</li>
+<li>Fit the model in R using the <code>nls</code> function. Estimate the starting parameters manually (using the previous exercise and the equation above as a guide). Then use the <code>SSlogis()</code> function to automatically estimate the parameters (see L12, Tut12 or the <a href="https://envx-resources.github.io/ENVX1002-handbook/module03/043-nonlinear.html">handbook</a>).</li>
 </ol>
 <ol start="2" type="a">
 <li>Plot the fitted model with the observations.</li>
