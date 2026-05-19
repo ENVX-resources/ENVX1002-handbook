@@ -2,7 +2,7 @@
 title: "Lab 12 - Non-linear models"
 embed-resources: true
 resources:
-  - data/east_creek.csv
+  - data/pasture_yield.csv
 execute:
   output: true
 ---
@@ -32,9 +32,9 @@ knitr::opts_chunk$set(echo = TRUE) # change to TRUE for solutions, efficiency
 
 Create your Quarto document and save it as `Lab-12.qmd` or similar.
 
-The following data files are required:
+The following data file is required:
 
-1)  [east_creek.csv](data/east_creek.csv)
+1)  [pasture_yield.csv](data/pasture_yield.csv)
 
 Over the past few weeks you have explored linear models and how to
 interpret model summary output. Again we have stepped up the complexity,
@@ -752,9 +752,15 @@ allows us to use the equation above (that is pre-defined in `SSlogis()`).
 If this were not the case, we would need to use a slightly different equation;
 $y = y_0 + \frac{Asym}{1+e^{-scal(x-xmid)}}$, where $y_0$ is the yield at sowing.
 
-a)  Fit the model in R using the `nls` function. Estimate the starting  
+First, read in the pasture yield data:
+
+```{r, echo = TRUE}
+pasture <- read.csv("data/pasture_yield.csv")
+```
+
+a)  Fit the model in R using the `nls` function. Estimate the starting
     parameters manually (using the previous exercise and the equation above as
-    a guide). Then use the `SSlogis()` function to automatically estimate 
+    a guide). Then use the `SSlogis()` function to automatically estimate
     the parameters (see L12, Tut12 or the [handbook](https://envx-resources.github.io/ENVX1002-handbook/module03/043-nonlinear.html)).
 
 ::: {.content-visible when-profile="solution"}
@@ -762,12 +768,12 @@ a)  Fit the model in R using the `nls` function. Estimate the starting
 
 ------------------------------------------------------------------------
 
-**a)** Use the following code to read in the code and run the model:
+**a)** Use the following code to run the model:
 
 ```{r, eval = T}
-# Data input
-week <- c(9,14,21,28,42,57,63,70,79)
-yield <- c(8.93,10.80,18.59,22.33,39.35,56.11,61.73,64.62,67.08)
+# Extract variables
+week <- pasture$week
+yield <- pasture$yield
 
 # Estimating parameters
 log.mod <- c(Asym=70.0, xmid=40.0, scal=1.0)
@@ -791,10 +797,10 @@ b)  Plot the fitted model with the observations.
 **b)** Use the following code:
 
 ```{r, eval = T}
-# Creates new dataset for predictions (5 to 40 at an interval of 1)
+# Creates new dataset for predictions (0 to 80 weeks at an interval of 1)
 week.new <- seq(0,80,1)
 
-#Makes predictions onto temp.new
+# Makes predictions onto week.new
 pred.log <- predict(yld.log, list(week = week.new))
 
 #Adds model fit to existing plots
