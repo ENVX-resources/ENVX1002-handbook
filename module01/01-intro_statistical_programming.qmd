@@ -14,7 +14,7 @@ data("and_vertebrates", "ntl_icecover", package = "lterdatasampler")
 ```
 
 ::: callout-note
-This section will not teach you the basics of R and RStudio. If you need that, please refer to [A brief R guide for surviving ENVX1002](https://canvas.sydney.edu.au/courses/64771/pages/r-guide-envx1002). *You will need to be logged into Canvas to access this link.*
+This section will not teach you the basics of R and RStudio. If you need that, please refer to [A brief R guide for surviving ENVX1002](https://envx-resources.github.io/ENVX1002-handbook/000-rguide.html).
 :::
 
 ## Data Introduction
